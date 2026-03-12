@@ -1,0 +1,130 @@
+# Tool manifest for ARC-AGI Game Player
+
+custom_tools:
+  - name: ACTION1
+    description: "Game action 1. Meaning is unknown — discover through play."
+    parameters: []
+
+  - name: ACTION2
+    description: "Game action 2. Meaning is unknown — discover through play."
+    parameters: []
+
+  - name: ACTION3
+    description: "Game action 3. Meaning is unknown — discover through play."
+    parameters: []
+
+  - name: ACTION4
+    description: "Game action 4. Meaning is unknown — discover through play."
+    parameters: []
+
+  - name: ACTION5
+    description: "Game action 5. Meaning is unknown — discover through play."
+    parameters: []
+
+  - name: ACTION6
+    description: "Game action 6. Meaning is unknown — discover through play."
+    parameters: []
+
+  - name: list_memory
+    description: "List files in a memory folder. Returns filename, name, and description for each file."
+    parameters:
+      - name: folder
+        type: string
+        description: "Which memory folder to list (hypotheses, verified, discoveries, summaries, disproved)"
+        required: true
+      - name: scope
+        type: string
+        description: "Memory scope: 'current' (default), 'shared', or 'levelN'"
+        required: false
+
+  - name: read_memory
+    description: "Read full content of a specific memory file."
+    parameters:
+      - name: folder
+        type: string
+        description: "Memory folder"
+        required: true
+      - name: filename
+        type: string
+        description: "Filename (e.g., 'player-movement.md')"
+        required: true
+      - name: scope
+        type: string
+        description: "Memory scope"
+        required: false
+
+  - name: write_memory
+    description: "Write or update a memory file with YAML frontmatter."
+    parameters:
+      - name: folder
+        type: string
+        description: "Target folder (hypotheses, discoveries, summaries)"
+        required: true
+      - name: filename
+        type: string
+        description: "Filename"
+        required: true
+      - name: content
+        type: string
+        description: "Full file content with YAML frontmatter"
+        required: true
+      - name: scope
+        type: string
+        description: "Memory scope"
+        required: false
+
+  - name: confirm
+    description: "Record confirming evidence for a hypothesis/discovery. Auto-promotes to verified at 2 confirmations."
+    parameters:
+      - name: filename
+        type: string
+        description: "Hypothesis or discovery filename"
+        required: true
+      - name: observation
+        type: string
+        description: "Specific supporting observation (step, action, coordinates, what happened)"
+        required: true
+      - name: scope
+        type: string
+        description: "Memory scope"
+        required: false
+
+  - name: contradict
+    description: "Record contradicting evidence. Auto-disproves at 2 contradictions. Demotes verified rules when contradictions exceed confirmations."
+    parameters:
+      - name: filename
+        type: string
+        description: "Hypothesis or verified rule filename"
+        required: true
+      - name: observation
+        type: string
+        description: "Specific contradicting observation"
+        required: true
+      - name: scope
+        type: string
+        description: "Memory scope"
+        required: false
+
+  - name: promote_to_shared
+    description: "Copy level knowledge to shared scope (only during score review)."
+    parameters:
+      - name: folder
+        type: string
+        description: "Source folder"
+        required: true
+      - name: filename
+        type: string
+        description: "File to promote"
+        required: true
+      - name: source_scope
+        type: string
+        description: "Source level scope"
+        required: false
+
+  - name: update_skill
+    description: "Update the level-specific SKILL.md with evolved understanding."
+    parameters:
+      - name: content
+        type: string
+        description: "Full SKILL.md content"
+        required: true
